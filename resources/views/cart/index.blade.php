@@ -11,7 +11,7 @@
             <i class="bi bi-bag-fill me-2" style="color:var(--gj-orange);"></i>{{ __('Shporta ime') }}
         </h1>
         @if(count($items))
-            <span class="gj-count-badge">{{ array_sum(array_column($items, 'qty')) }} artikuj</span>
+            <span class="gj-count-badge">{{ array_sum(array_column($items, 'qty')) }} {{ __('artikuj') }}</span>
         @endif
     </div>
     @if(count($items))
@@ -19,7 +19,7 @@
             @csrf
             <button type="submit" class="btn btn-sm btn-light border text-muted"
                     style="font-size:0.82rem;border-radius:7px;"
-                    onclick="return confirm('A dëshiron ta zbrazësh shportën?')">
+                    onclick="return confirm('{{ __('Zbraz shportën?') }}')">
                 <i class="bi bi-trash me-1"></i> {{ __('Zbraz shportën') }}
             </button>
         </form>
@@ -89,7 +89,7 @@
                                 </small>
                             @elseif($product->discount_percentage > 0)
                                 <small class="text-muted" style="font-size:0.75rem;">
-                                    Zbritje {{ $product->discount_percentage }}%
+                                    {{ __('Zbritje') }} {{ $product->discount_percentage }}%
                                 </small>
                             @endif
                         </div>
@@ -193,7 +193,7 @@
                     {{-- Trust badges --}}
                     <div class="d-flex justify-content-center gap-3 mt-3 flex-wrap">
                         <span style="font-size:0.7rem;color:#bbb;display:flex;align-items:center;gap:3px;">
-                            <i class="bi bi-truck"></i> Dërgim falas
+                            <i class="bi bi-truck"></i> {{ __('Dërgim falas') }}
                         </span>
                         <span style="font-size:0.7rem;color:#bbb;display:flex;align-items:center;gap:3px;">
                             <i class="bi bi-arrow-return-left"></i> {{ __('Kthim 14 ditë') }}

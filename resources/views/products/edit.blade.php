@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Edito Produktin - gjirafa50 Product Management')
+@section('title', __('Edito produktin') . ' - gjirafa50')
 
 @section('content')
 
@@ -38,7 +38,7 @@
                     {{-- Product Name (AL) --}}
                     <div class="mb-3">
                         <label for="name" class="form-label fw-semibold" style="font-size:0.85rem;">
-                            Emri i Produktit (AL) <span class="text-danger">*</span>
+                            {{ __('Emri i Produktit (AL)') }} <span class="text-danger">*</span>
                         </label>
                         <input
                             type="text"
@@ -58,7 +58,7 @@
                     {{-- Product Name (EN) --}}
                     <div class="mb-3">
                         <label for="name_en" class="form-label fw-semibold" style="font-size:0.85rem;">
-                            Emri i Produktit (EN)
+                            {{ __('Emri i Produktit (EN)') }}
                         </label>
                         <input
                             type="text"
@@ -78,7 +78,7 @@
                         {{-- Regular Price --}}
                         <div class="col-md-6">
                             <label for="regular_price" class="form-label fw-semibold" style="font-size:0.85rem;">
-                                Çmimi Rregullt (€) <span class="text-danger">*</span>
+                                {{ __('Çmimi Rregullt (€)') }} <span class="text-danger">*</span>
                             </label>
                             <div class="input-group">
                                 <span class="input-group-text" style="font-size:0.85rem;">€</span>
@@ -103,7 +103,7 @@
                         {{-- Discount --}}
                         <div class="col-md-6">
                             <label for="discount_percentage" class="form-label fw-semibold" style="font-size:0.85rem;">
-                                Zbritja (%) <span class="text-danger">*</span>
+                                {{ __('Zbritja (%)') }} <span class="text-danger">*</span>
                             </label>
                             <div class="input-group">
                                 <input
@@ -132,7 +132,7 @@
                         {{-- Badge --}}
                         <div class="col-md-6">
                             <label for="badge" class="form-label fw-semibold" style="font-size:0.85rem;">
-                                Etiketa (Badge)
+                                {{ __('Etiketa (Badge)') }}
                             </label>
                             <div class="input-group">
                                 <span class="input-group-text" style="font-size:0.85rem;">
@@ -158,7 +158,7 @@
                         {{-- Image --}}
                         <div class="col-md-6">
                             <label for="image" class="form-label fw-semibold" style="font-size:0.85rem;">
-                                Foto e Re (Opsionale)
+                                {{ __('Foto e Re (Opsionale)') }}
                             </label>
                             <input
                                 type="file"
@@ -183,7 +183,7 @@
                         <i class="bi bi-calculator text-warning fs-4"></i>
                         <div>
                             <div style="font-size:0.75rem;color:#888;font-weight:600;text-transform:uppercase;">
-                                Çmimi me zbritje (llogaritet automatikisht)
+                                {{ __('Çmimi me zbritje (llogaritet automatikisht)') }}
                             </div>
                             <div class="fw-bold" style="font-size:1.1rem;color:#FF6200;" id="calcDisplay">
                                 € {{ number_format($product->discounted_price, 2) }}
@@ -193,12 +193,12 @@
 
                     <div class="d-flex gap-2 pt-2 border-top">
                         <button type="submit" class="gj-btn-primary">
-                            <i class="bi bi-save me-1"></i>Ruaj Ndryshimet
+                            <i class="bi bi-save me-1"></i>{{ __('Ruaj Ndryshimet') }}
                         </button>
                         <a href="{{ route('products.index') }}"
                            class="btn btn-light border px-4"
                            style="font-size:0.88rem;font-weight:600;border-radius:7px;">
-                            Anulo
+                            {{ __('Anulo') }}
                         </a>
                     </div>
                 </form>
@@ -211,7 +211,7 @@
         <div class="sticky-top" style="top:80px;">
             <p class="fw-bold mb-2"
                style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px;color:#999;">
-                Pamja live e kartës
+                {{ __('Pamja live e kartës') }}
             </p>
 
             <div class="gj-product-card" id="cardPreview" style="max-width:240px;">
@@ -267,10 +267,10 @@
                     </div>
                     <div class="gj-card-actions">
                         <span class="gj-act-edit" style="opacity:0.4;">
-                            <i class="bi bi-pencil"></i> Edito
+                            <i class="bi bi-pencil"></i> {{ __('Edito') }}
                         </span>
                         <span class="gj-act-delete" style="opacity:0.4;cursor:default;">
-                            <i class="bi bi-trash"></i> Fshij
+                            <i class="bi bi-trash"></i> {{ __('Fshij') }}
                         </span>
                     </div>
                 </div>
@@ -305,7 +305,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function update() {
         // ── Title ──────────────────────────────────────
         const name = nameEl.value.trim();
-        document.getElementById('previewTitle').textContent = name || 'Emri i Produktit';
+        document.getElementById('previewTitle').textContent = name || {{ Js::from(__('Emri i Produktit')) }};
 
         // ── Badge ──────────────────────────────────────
         const badge      = badgeEl.value;

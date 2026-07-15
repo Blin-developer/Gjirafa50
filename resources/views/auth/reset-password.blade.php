@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ndrysho Fjalëkalimin - gjirafa50')
+@section('title', __('Ndrysho Fjalëkalimin') . ' - gjirafa50')
 
 @section('content')
 <div class="row justify-content-center my-5">
@@ -12,7 +12,7 @@
             <div class="card-body p-4 p-sm-5">
                 <div class="text-center mb-4">
                     <span class="gj-logo-text" style="font-size:2.2rem;">gjirafa<span>50</span></span>
-                    <p class="text-muted mt-2" style="font-size:0.85rem;">Vendosni fjalëkalimin tuaj të ri.</p>
+                    <p class="text-muted mt-2" style="font-size:0.85rem;">{{ __('Vendosni fjalëkalimin tuaj të ri.') }}</p>
                 </div>
 
                 <form action="{{ route('password.update') }}" method="POST" class="needs-spinner" novalidate>
@@ -50,7 +50,7 @@
                                 name="password_confirmation"
                                 id="password_confirmation"
                                 class="form-control border-start-0 ps-0"
-                                placeholder="Përsëritni fjalëkalimin"
+                                placeholder="{{ __('Përsëritni fjalëkalimin') }}"
                                 required
                                 style="font-size:0.88rem; height:42px;"
                             >
@@ -62,7 +62,7 @@
                     @enderror
 
                     <button type="submit" class="gj-btn-primary w-100 mb-3" style="height:44px; border-radius:8px; font-size:0.9rem;">
-                        <i class="bi bi-check-lg me-2"></i>Ndrysho Fjalëkalimin
+                        <i class="bi bi-check-lg me-2"></i>{{ __('Ndrysho Fjalëkalimin') }}
                     </button>
                 </form>
             </div>

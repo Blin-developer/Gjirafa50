@@ -4,7 +4,7 @@
         <small class="text-muted fw-semibold">{{ __('Filtrat aktiv:') }}</small>
         @if(request('search'))
             <span class="badge rounded-pill" style="background:#fff3ec; color:#c4360c; font-size:0.78rem; font-weight:600; padding:5px 12px;">
-                Kërkimi: "{{ request('search') }}"
+                {{ __('Kërkimi:') }} "{{ request('search') }}"
                 <a href="{{ route('products.index', array_merge(request()->except('search'), ['badge' => request('badge')])) }}" 
                    class="ms-1 text-inherit text-decoration-none active-filter-remove" 
                    data-type="search" 
@@ -13,7 +13,7 @@
         @endif
         @if(request('badge'))
             <span class="badge rounded-pill" style="background:#fff3ec; color:#c4360c; font-size:0.78rem; font-weight:600; padding:5px 12px;">
-                Kategoria: {{ request('badge') }}
+                {{ __('Kategoria:') }} {{ request('badge') }}
                 <a href="{{ route('products.index', array_merge(request()->except('badge'), ['search' => request('search')])) }}" 
                    class="ms-1 text-decoration-none active-filter-remove" 
                    data-type="badge" 
@@ -30,12 +30,12 @@
         <i class="bi bi-bag-x"></i>
         <h4>{{ __('Nuk u gjet asnjë produkt') }}</h4>
         <p class="mx-auto" style="max-width:420px;">
-            Nuk kemi gjetur produkte që përputhen me kërkimin tuaj. Provoni të ndryshoni filtrat{{ Auth::check() && Auth::user()->isAdmin() ? ' ose shtoni produkte të reja.' : '.' }}
+            {{ __('Nuk kemi gjetur produkte që përputhen me kërkimin tuaj. Provoni të ndryshoni filtrat') }}{{ Auth::check() && Auth::user()->isAdmin() ? __(' ose shtoni produkte të reja.') : '.' }}
         </p>
         <div class="d-flex justify-content-center gap-2 flex-wrap">
             @if(request('search') || request('badge'))
                 <a href="{{ route('products.index') }}" class="gj-btn-filter active-filter-clear-all" style="text-decoration:none;padding:9px 20px;">
-                    <i class="bi bi-arrow-left me-1"></i>Pastro filtrat
+                    <i class="bi bi-arrow-left me-1"></i>{{ __('Pastro filtrat') }}
                 </a>
             @endif
             @if(Auth::check() && Auth::user()->isAdmin())
@@ -125,7 +125,7 @@
                         @if(Auth::check() && Auth::user()->isAdmin())
                             <div class="gj-card-actions">
                                 <a href="{{ route('products.edit', $product) }}" class="gj-act-edit">
-                                    <i class="bi bi-pencil"></i> Edito
+                                    <i class="bi bi-pencil"></i> {{ __('Edito') }}
                                 </a>
                                 <button
                                     class="gj-act-delete"
@@ -134,7 +134,7 @@
                                     data-action="{{ route('products.destroy', $product) }}"
                                     data-name="{{ $product->translated_name }}"
                                 >
-                                    <i class="bi bi-trash"></i> Fshij
+                                    <i class="bi bi-trash"></i> {{ __('Fshij') }}
                                 </button>
                             </div>
                         @endif

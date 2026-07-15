@@ -237,30 +237,30 @@
                             <div class="alert alert-warning py-2 px-3 mb-3 d-flex align-items-center" style="font-size:0.75rem;">
                                 <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
                                 <div>
-                                    <strong>{{ __('Projekt universitar') }}</strong> – Kjo është një pagesë e simuluar. Asnjë informacion bankar nuk dërgohet ose ruhet.
+                                    <strong>{{ __('Projekt universitar') }}</strong> – {{ __('Kjo është një pagesë e simuluar. Asnjë informacion bankar nuk dërgohet ose ruhet.') }}
                                 </div>
                             </div>
 
                             <div class="mb-2">
-                                <label class="form-label fw-semibold" style="font-size:0.8rem;">Emri i Mbajtësit të Kartelës <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control form-control-sm" id="card_name" placeholder="P.sh. Agim Ramadani">
+                                <label class="form-label fw-semibold" style="font-size:0.8rem;">{{ __('Emri i Mbajtësit të Kartelës') }} <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-sm" id="card_name" placeholder="{{ __('P.sh. Agim Ramadani') }}">
                                 <div class="invalid-feedback" style="font-size:0.75rem;">{{ __('Emri është i detyrueshëm.') }}</div>
                             </div>
 
                             <div class="mb-2">
-                                <label class="form-label fw-semibold" style="font-size:0.8rem;">Numri i Kartelës (16 shifra) <span class="text-danger">*</span></label>
+                                <label class="form-label fw-semibold" style="font-size:0.8rem;">{{ __('Numri i Kartelës (16 shifra)') }} <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control form-control-sm" id="card_number" placeholder="#### #### #### ####" maxlength="19">
                                 <div class="invalid-feedback" style="font-size:0.75rem;">{{ __('Shkruani 16 shifra të vlefshme.') }}</div>
                             </div>
 
                             <div class="row g-2">
                                 <div class="col-6">
-                                    <label class="form-label fw-semibold" style="font-size:0.8rem;">Data e Skadimit <span class="text-danger">*</span></label>
+                                    <label class="form-label fw-semibold" style="font-size:0.8rem;">{{ __('Data e Skadimit') }} <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm" id="card_expiry" placeholder="MM/YY" maxlength="5">
                                     <div class="invalid-feedback" style="font-size:0.75rem;">{{ __('Data nuk është e vlefshme.') }}</div>
                                 </div>
                                 <div class="col-6">
-                                    <label class="form-label fw-semibold" style="font-size:0.8rem;">CVV (3 shifra) <span class="text-danger">*</span></label>
+                                    <label class="form-label fw-semibold" style="font-size:0.8rem;">{{ __('CVV (3 shifra)') }} <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm" id="card_cvv" placeholder="123" maxlength="3">
                                     <div class="invalid-feedback" style="font-size:0.75rem;">{{ __('CVV duhet 3 shifra.') }}</div>
                                 </div>
@@ -278,24 +278,24 @@
                     {{-- Submit Button --}}
                     <button type="submit" class="gj-btn-primary w-100 py-3" id="placeOrderBtn"
                             style="font-size:0.92rem;letter-spacing:0.3px;border-radius:10px;">
-                        <i class="bi bi-bag-check me-2"></i>Konfirmo Porosinë
+                        <i class="bi bi-bag-check me-2"></i>{{ __('Konfirmo Porosinë') }}
                     </button>
 
                     <div class="mt-3 text-center" style="font-size:0.75rem;color:#999;">
                         <i class="bi bi-shield-check me-1 text-success"></i>
-                        Pagesë e sigurt &amp; e mbrojtur
+                        {{ __('Pagesë e sigurt & e mbrojtur') }}
                     </div>
 
                     {{-- Trust badges --}}
                     <div class="d-flex justify-content-center gap-3 mt-3 flex-wrap">
                         <span style="font-size:0.7rem;color:#bbb;display:flex;align-items:center;gap:3px;">
-                            <i class="bi bi-truck"></i> Dërgim falas
+                            <i class="bi bi-truck"></i> {{ __('Dërgim falas') }}
                         </span>
                         <span style="font-size:0.7rem;color:#bbb;display:flex;align-items:center;gap:3px;">
-                            <i class="bi bi-arrow-return-left"></i> Kthim 14 ditë
+                            <i class="bi bi-arrow-return-left"></i> {{ __('Kthim 14 ditë') }}
                         </span>
                         <span style="font-size:0.7rem;color:#bbb;display:flex;align-items:center;gap:3px;">
-                            <i class="bi bi-patch-check"></i> Produkt origjinal
+                            <i class="bi bi-patch-check"></i> {{ __('Produkt origjinal') }}
                         </span>
                     </div>
                 </div>

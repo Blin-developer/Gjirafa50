@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Menaxhimi i Porosive - Admin - gjirafa50')
+@section('title', __('Menaxhimi i Porosive') . ' - Admin - gjirafa50')
 
 @section('content')
 
@@ -8,10 +8,10 @@
 <div class="gj-section-header mb-4">
     <div class="d-flex align-items-center gap-2">
         <h1 class="gj-section-title">
-            <i class="bi bi-clipboard2-data-fill me-2" style="color:var(--gj-orange);"></i>Menaxhimi i Porosive
+            <i class="bi bi-clipboard2-data-fill me-2" style="color:var(--gj-orange);"></i>{{ __('Menaxhimi i Porosive') }}
         </h1>
         @if($orders->total() > 0)
-            <span class="gj-count-badge">{{ $orders->total() }} porosi</span>
+            <span class="gj-count-badge">{{ $orders->total() }} {{ __('porosi') }}</span>
         @endif
     </div>
 </div>
@@ -76,8 +76,8 @@
 @if($orders->isEmpty())
     <div class="gj-empty">
         <i class="bi bi-clipboard2-x" style="color:#ddd;"></i>
-        <h4>Nuk u gjetën porosi</h4>
-        <p>Nuk ka porosi që përputhen me filtrat tuaj.</p>
+        <h4>{{ __('Nuk u gjetën porosi') }}</h4>
+        <p>{{ __('Nuk ka porosi që përputhen me filtrat tuaj.') }}</p>
     </div>
 @else
     {{-- Orders Table --}}
@@ -128,10 +128,10 @@
                 <div class="text-center" style="flex:0.8;">
                     @php
                         $paymentColors = [
-                            'paid' => ['bg' => '#d4edda', 'text' => '#155724', 'label' => 'E paguar'],
-                            'pending' => ['bg' => '#fff3cd', 'text' => '#856404', 'label' => 'Në pritje'],
-                            'failed' => ['bg' => '#f8d7da', 'text' => '#721c24', 'label' => 'Dështuar'],
-                            'refunded' => ['bg' => '#e2e3e5', 'text' => '#383d41', 'label' => 'Rimbursuar'],
+                            'paid' => ['bg' => '#d4edda', 'text' => '#155724', 'label' => __('E paguar')],
+                            'pending' => ['bg' => '#fff3cd', 'text' => '#856404', 'label' => __('Në pritje')],
+                            'failed' => ['bg' => '#f8d7da', 'text' => '#721c24', 'label' => __('Dështuar')],
+                            'refunded' => ['bg' => '#e2e3e5', 'text' => '#383d41', 'label' => __('Rimbursuar')],
                         ];
                         $ps = $paymentColors[$order->payment_status] ?? $paymentColors['pending'];
                     @endphp
@@ -144,11 +144,11 @@
                 <div class="text-center" style="flex:0.8;">
                     @php
                         $statusColors = [
-                            'pending' => ['bg' => '#fff3cd', 'text' => '#856404', 'label' => 'Në pritje'],
-                            'processing' => ['bg' => '#cce5ff', 'text' => '#004085', 'label' => 'Në procesim'],
-                            'shipped' => ['bg' => '#d1ecf1', 'text' => '#0c5460', 'label' => 'Dërguar'],
-                            'delivered' => ['bg' => '#d4edda', 'text' => '#155724', 'label' => 'Dorëzuar'],
-                            'cancelled' => ['bg' => '#f8d7da', 'text' => '#721c24', 'label' => 'Anuluar'],
+                            'pending' => ['bg' => '#fff3cd', 'text' => '#856404', 'label' => __('Në pritje')],
+                            'processing' => ['bg' => '#cce5ff', 'text' => '#004085', 'label' => __('Në procesim')],
+                            'shipped' => ['bg' => '#d1ecf1', 'text' => '#0c5460', 'label' => __('Dërguar')],
+                            'delivered' => ['bg' => '#d4edda', 'text' => '#155724', 'label' => __('Dorëzuar')],
+                            'cancelled' => ['bg' => '#f8d7da', 'text' => '#721c24', 'label' => __('Anuluar')],
                         ];
                         $os = $statusColors[$order->order_status] ?? $statusColors['pending'];
                     @endphp
@@ -162,13 +162,13 @@
                     <a href="{{ route('admin.orders.show', $order) }}"
                        class="btn btn-sm"
                        style="background:#f5f5f5;border:1px solid #eee;border-radius:7px;font-size:0.7rem;padding:3px 8px;"
-                       title="Shiko detajet">
+                       title="{{ __('Shiko detajet') }}">
                         <i class="bi bi-eye"></i>
                     </a>
                     <a href="{{ route('admin.orders.invoice', $order) }}"
                        class="btn btn-sm"
                        style="background:#fff3ec;color:var(--gj-orange);border:1px solid #ffdcc5;border-radius:7px;font-size:0.7rem;padding:3px 8px;"
-                       title="Shkarko PDF">
+                       title="{{ __('Shkarko PDF') }}">
                         <i class="bi bi-download"></i>
                     </a>
                     <form action="{{ route('admin.orders.resendEmail', $order) }}" method="POST" style="display:inline;">
@@ -176,8 +176,8 @@
                         <button type="submit"
                                 class="btn btn-sm"
                                 style="background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9;border-radius:7px;font-size:0.7rem;padding:3px 8px;"
-                                title="Ridërgo email"
-                                onclick="return confirm('Dëshironi ta ridërgoni email-in konfirmues?')">
+                                title="{{ __('Ridërgo email') }}"
+                                onclick="return confirm('{{ __('Dëshironi ta ridërgoni email-in konfirmues?') }}')">
                             <i class="bi bi-envelope"></i>
                         </button>
                     </form>
@@ -187,8 +187,8 @@
                         <button type="submit"
                                 class="btn btn-sm"
                                 style="background:#ffebee;color:#c62828;border:1px solid #ffcdd2;border-radius:7px;font-size:0.7rem;padding:3px 8px;"
-                                title="Fshi porosinë"
-                                onclick="return confirm('A jeni të sigurt që dëshironi ta fshini këtë porosi?')">
+                                title="{{ __('Fshi porosinë') }}"
+                                onclick="return confirm('{{ __('A jeni të sigurt që dëshironi ta fshini këtë porosi?') }}')">
                             <i class="bi bi-trash"></i>
                         </button>
                     </form>

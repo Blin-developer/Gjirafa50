@@ -2,7 +2,7 @@
 <html lang="sq">
 <head>
     <meta charset="UTF-8">
-    <title>Faturë — {{ $order->invoice_number }}</title>
+    <title>{{ __('Faturë') }} — {{ $order->invoice_number }}</title>
     <style>
         /* ── Reset & Base ─────────────────────── */
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -242,7 +242,7 @@
         <div class="right">
             <div class="invoice-title">{{ __('Faturë') }}</div>
             <div class="invoice-number">
-                Nr: <strong>{{ $order->invoice_number }}</strong><br>
+                {{ __('Nr:') }} <strong>{{ $order->invoice_number }}</strong><br>
                 Data: {{ $order->created_at->format('d.m.Y') }}<br>
                 Ora: {{ $order->created_at->format('H:i') }}
             </div>
@@ -262,15 +262,15 @@
             <h3>{{ __('Detajet e Porosisë') }}</h3>
             <p><span class="label">{{ __('Porosia:') }}</span> {{ $order->invoice_number }}</p>
             <p><span class="label">{{ __('Data:') }}</span> {{ $order->created_at->format('d.m.Y H:i') }}</p>
-            <p><span class="label">{{ __('Metoda:') }}</span> {{ $order->payment_method === 'card' ? 'Kartelë bankare' : 'Para në dorë' }}</p>
+            <p><span class="label">{{ __('Metoda:') }}</span> {{ $order->payment_method === 'card' ? __('Kartelë bankare') : __('Para në dorë') }}</p>
             <p>
                 <span class="label">{{ __('Pagesa:') }}</span>
                 <span class="status-badge status-{{ $order->payment_status }}">
                     @switch($order->payment_status)
-                        @case('paid') E paguar @break
-                        @case('pending') Në pritje @break
-                        @case('failed') Dështuar @break
-                        @case('refunded') Rimbursuar @break
+                        @case('paid') {{ __('E paguar') }} @break
+                        @case('pending') {{ __('Në pritje') }} @break
+                        @case('failed') {{ __('Dështuar') }} @break
+                        @case('refunded') {{ __('Rimbursuar') }} @break
                     @endswitch
                 </span>
             </p>
@@ -278,11 +278,11 @@
                 <span class="label">{{ __('Statusi:') }}</span>
                 <span class="status-badge status-{{ $order->order_status }}">
                     @switch($order->order_status)
-                        @case('pending') Në pritje @break
-                        @case('processing') Në procesim @break
-                        @case('shipped') Dërguar @break
-                        @case('delivered') Dorëzuar @break
-                        @case('cancelled') Anuluar @break
+                        @case('pending') {{ __('Në pritje') }} @break
+                        @case('processing') {{ __('Në procesim') }} @break
+                        @case('shipped') {{ __('Dërguar') }} @break
+                        @case('delivered') {{ __('Dorëzuar') }} @break
+                        @case('cancelled') {{ __('Anuluar') }} @break
                     @endswitch
                 </span>
             </p>
@@ -319,19 +319,19 @@
         <div class="totals-box">
             <table>
                 <tr>
-                    <td class="label">{{ __('Nëntotali:') }}</td>
+                    <td class="label">{{ __('Nëntotali') }}:</td>
                     <td class="value">{{ number_format($order->subtotal, 2) }} €</td>
                 </tr>
                 <tr>
-                    <td class="label">{{ __('Transporti:') }}</td>
+                    <td class="label">{{ __('Transporti') }}:</td>
                     <td class="value">{{ __('Falas') }}</td>
                 </tr>
                 <tr>
-                    <td class="label">{{ __('TVSH (18%):') }}</td>
+                    <td class="label">{{ __('TVSH (18%)') }}:</td>
                     <td class="value">{{ number_format($order->tax, 2) }} €</td>
                 </tr>
                 <tr class="total-row">
-                    <td class="label">{{ __('TOTALI:') }}</td>
+                    <td class="label">{{ __('TOTALI') }}:</td>
                     <td class="value">{{ number_format($order->total, 2) }} €</td>
                 </tr>
             </table>
@@ -340,10 +340,10 @@
 
     {{-- ── Footer ──────────────────────────────── --}}
     <div class="invoice-footer">
-        <div class="thank-you">Faleminderit për blerjen tuaj! 🧡</div>
+        <div class="thank-you">{{ __('Faleminderit për blerjen tuaj! 🧡') }}</div>
         <div class="footer-note">
-            Kjo faturë u gjenerua automatikisht nga sistemi i {{ $company['name'] }}.<br>
-            Për çdo pyetje kontaktoni: {{ $company['email'] }} | {{ $company['phone'] }}<br>
+            {{ __('Kjo faturë u gjenerua automatikisht nga sistemi i :company.', ['company' => $company['name']]) }}<br>
+            {{ __('Për çdo pyetje kontaktoni: :email | :phone', ['email' => $company['email'], 'phone' => $company['phone']]) }}<br>
             {{ $company['address'] }}
         </div>
     </div>

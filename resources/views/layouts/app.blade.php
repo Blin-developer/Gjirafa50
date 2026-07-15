@@ -1308,26 +1308,27 @@
                     <div class="gj-subnav-divider d-none d-lg-block"></div>
 
                     <!-- Language Switcher -->
-                    <div class="dropdown">
-                        <a href="#" class="gj-icon-btn dropdown-toggle border-0 bg-transparent" data-bs-toggle="dropdown" aria-expanded="false" title="{{ __('Gjuha') }}">
-                            <span class="fs-5">{{ app()->getLocale() == 'en' ? '🇬🇧' : '🇦🇱' }}</span>
-                            <span class="d-none d-md-inline">{{ app()->getLocale() == 'en' ? 'EN' : 'AL' }}</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow mt-2" style="border-radius: 8px; font-size: 0.85rem; min-width: 120px; z-index:1050;">
-                            <li>
-                                <a class="dropdown-item py-2 {{ app()->getLocale() == 'sq' ? 'active bg-light text-dark fw-bold' : '' }}" href="{{ route('language.switch', 'sq') }}">
-                                    🇦🇱 Shqip
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item py-2 {{ app()->getLocale() == 'en' ? 'active bg-light text-dark fw-bold' : '' }}" href="{{ route('language.switch', 'en') }}">
-                                    🇬🇧 English
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+<div class="dropdown">
+    <a href="#" class="gj-icon-btn dropdown-toggle border-0 bg-transparent" data-bs-toggle="dropdown" aria-expanded="false" title="{{ __('Gjuha') }}">
+        <span class="fw-semibold">{{ app()->getLocale() == 'en' ? 'EN' : 'AL' }}</span>
+        <span class="d-none d-md-inline">
+            {{ app()->getLocale() == 'en' ? ' English' : '  Albania' }}
+        </span>
+    </a>
 
-                    <div class="gj-subnav-divider d-none d-lg-block"></div>
+    <ul class="dropdown-menu dropdown-menu-end border-0 shadow mt-2" style="border-radius: 8px; font-size: 0.85rem; min-width: 120px; z-index:1050;">
+        <li>
+            <a class="dropdown-item py-2 {{ app()->getLocale() == 'sq' ? 'active bg-light text-dark fw-bold' : '' }}" href="{{ route('language.switch', 'sq') }}">
+                {{ __('AL – Albania') }}
+            </a>
+        </li>
+        <li>
+            <a class="dropdown-item py-2 {{ app()->getLocale() == 'en' ? 'active bg-light text-dark fw-bold' : '' }}" href="{{ route('language.switch', 'en') }}">
+                {{ __('EN – English') }}
+            </a>
+        </li>
+    </ul>
+</div>
 
                     <!-- Theme Toggle Button -->
                     <button type="button" id="theme-toggle" class="gj-icon-btn border-0 bg-transparent" aria-label="{{ __('Change theme') }}" title="{{ __('Change theme') }}">
@@ -1408,7 +1409,7 @@
                     <div class="position-relative d-flex align-items-center flex-grow-1">
                         <input type="text" name="search" class="gj-search-input" placeholder="{{ __('Kërko produkte...') }}" value="{{ request('search') }}" autocomplete="off">
                         <div class="gj-search-spinner spinner-border text-secondary position-absolute d-none" role="status" style="width: 1.1rem; height: 1.1rem; right: 14px; border-width: 0.15em;">
-                            <span class="visually-hidden">Loading...</span>
+                            <span class="visually-hidden">{{ __('Loading...') }}</span>
                         </div>
                     </div>
                     <button type="submit" class="gj-search-btn"><i class="bi bi-search"></i></button>
@@ -1913,7 +1914,7 @@
                 if (products.length === 0) {
                     const emptyDiv = document.createElement('div');
                     emptyDiv.className = 'gj-search-dropdown-empty';
-                    emptyDiv.textContent = 'Nuk u gjet asnjë produkt.';
+                    emptyDiv.textContent = {{ Js::from(__('Nuk u gjet asnjë produkt.')) }};
                     dropdown.appendChild(emptyDiv);
                 } else {
                     products.forEach(p => {

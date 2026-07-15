@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Menaxhimi i Përdoruesve - Admin - gjirafa50')
+@section('title', __('Menaxhimi i Përdoruesve') . ' - Admin - gjirafa50')
 
 @section('content')
 
@@ -8,10 +8,10 @@
 <div class="gj-section-header mb-4">
     <div class="d-flex align-items-center gap-2">
         <h1 class="gj-section-title">
-            <i class="bi bi-people-fill me-2" style="color:var(--gj-orange);"></i>Menaxhimi i Përdoruesve
+            <i class="bi bi-people-fill me-2" style="color:var(--gj-orange);"></i>{{ __('Menaxhimi i Përdoruesve') }}
         </h1>
         @if($users->total() > 0)
-            <span class="gj-count-badge">{{ $users->total() }} përdorues</span>
+            <span class="gj-count-badge">{{ $users->total() }} {{ __('përdorues') }}</span>
         @endif
     </div>
 </div>
@@ -36,7 +36,7 @@
             <div style="min-width:150px;">
                 <label class="form-label mb-1" style="font-size:0.72rem;font-weight:600;color:#999;text-transform:uppercase;">{{ __('Roli') }}</label>
                 <select name="role" class="form-select form-select-sm" style="border-color:#ddd;font-size:0.82rem;">
-                    <option value="">Të gjithë</option>
+                    <option value="">{{ __('Të gjithë') }}</option>
                     <option value="admin" {{ request('role') == 'admin' ? 'selected' : '' }}>{{ __('Administrator') }}</option>
                     <option value="customer" {{ request('role') == 'customer' ? 'selected' : '' }}>{{ __('Klient') }}</option>
                 </select>
@@ -61,8 +61,8 @@
 @if($users->isEmpty())
     <div class="gj-empty">
         <i class="bi bi-people" style="color:#ddd;"></i>
-        <h4>Nuk u gjetën përdorues</h4>
-        <p>Nuk ka përdorues që përputhen me kriteret tuaja.</p>
+        <h4>{{ __('Nuk u gjetën përdorues') }}</h4>
+        <p>{{ __('Nuk ka përdorues që përputhen me kriteret tuaja.') }}</p>
     </div>
 @else
     {{-- Users Table --}}
@@ -103,7 +103,7 @@
                 <div style="flex:2;">
                     <span class="fw-semibold" style="font-size:0.85rem;">{{ $user->name }}</span>
                     @if($isCurrentUser)
-                        <span class="badge bg-secondary ms-1" style="font-size:0.6rem;">Ju</span>
+                        <span class="badge bg-secondary ms-1" style="font-size:0.6rem;">{{ __('Ju') }}</span>
                     @endif
                 </div>
 
@@ -116,11 +116,11 @@
                 <div class="text-center" style="flex:1;">
                     @if($user->isAdmin())
                         <span class="badge rounded-pill" style="background:#fff3ec;color:var(--gj-orange);font-size:0.68rem;padding:3px 8px;border:1px solid #ffdcc5;">
-                            Administrator
+                            {{ __('Administrator') }}
                         </span>
                     @else
                         <span class="badge rounded-pill" style="background:#e8f4fd;color:#1d88e5;font-size:0.68rem;padding:3px 8px;border:1px solid #cce5ff;">
-                            Klient
+                            {{ __('Klient') }}
                         </span>
                     @endif
                 </div>
@@ -145,9 +145,9 @@
                             <button type="submit"
                                     class="btn btn-sm btn-outline-danger"
                                     style="border-radius:7px;font-size:0.75rem;padding:4px 10px;"
-                                    title="Fshi përdoruesin"
-                                    onclick="return confirm('A jeni të sigurt që dëshironi ta fshini këtë përdorues? Të gjitha dhënat e tij do të shkëputen.')">
-                                <i class="bi bi-trash3-fill"></i> Fshi
+                                    title="{{ __('Fshi përdoruesin') }}"
+                                    onclick="return confirm('{{ __('A jeni të sigurt që dëshironi ta fshini këtë përdorues? Të gjitha dhënat e tij do të shkëputen.') }}')">
+                                <i class="bi bi-trash3-fill"></i> {{ __('Fshi') }}
                             </button>
                         </form>
                     @else

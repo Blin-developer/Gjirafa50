@@ -31,10 +31,10 @@
                             <div>
                                 <strong style="font-size:0.85rem; display:block;">{{ __('Projekt Universitar (Ambient Lokal):') }}</strong>
                                 <p class="mb-2 mt-1" style="font-size:0.8rem; line-height:1.4;">
-                                    Meqenëse jemi në ambient lokal dhe dërgimi i emaileve SMTP mund të ketë vonesa ose të bllokohet nga Google, mund ta verifikoni llogarinë direkt duke klikuar butonin e mëposhtëm:
+                                    {{ __('Meqenëse jemi në ambient lokal dhe dërgimi i emaileve SMTP mund të ketë vonesa ose të bllokohet nga Google, mund ta verifikoni llogarinë direkt duke klikuar butonin e mëposhtëm:') }}
                                 </p>
                                 <a href="{{ session('verification_url') }}" class="btn btn-sm fw-bold border-0" style="background:#e09d12; color:#fff; border-radius:6px; font-size:0.78rem; padding:6px 14px;">
-                                    ✓ Verifiko Llogarinë Tani
+                                    ✓ {{ __('Verifiko Llogarinë Tani') }}
                                 </a>
                             </div>
                         </div>

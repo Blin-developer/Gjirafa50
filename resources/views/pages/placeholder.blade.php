@@ -15,7 +15,7 @@
                 </div>
                 <div>
                     <h1 class="gj-section-title mb-1">{{ $title }}</h1>
-                    <p class="text-muted mb-0" style="font-size:0.85rem;">gjirafa50 &mdash; Informacion</p>
+                    <p class="text-muted mb-0" style="font-size:0.85rem;">{{ __('gjirafa50 — Informacion') }}</p>
                 </div>
             </div>
 
@@ -27,9 +27,9 @@
 
                 <div class="gj-info-placeholder">
                     <i class="bi bi-file-earmark-text gj-info-placeholder-icon"></i>
-                    <p>Faqja e plotë e këtij seksioni do të shtohet së shpejti.</p>
+                    <p>{{ __('Faqja e plotë e këtij seksioni do të shtohet së shpejti.') }}</p>
                     <a href="{{ route('products.index') }}" class="gj-btn-outline-sm mt-2">
-                        <i class="bi bi-arrow-left me-1"></i>Kthehu te katalogu
+                        <i class="bi bi-arrow-left me-1"></i>{{ __('Kthehu te katalogu') }}
                     </a>
                 </div>
             </div>
@@ -37,7 +37,7 @@
             {{-- Quick contact nudge --}}
             <div class="gj-info-contact-bar mt-4">
                 <i class="bi bi-envelope me-2"></i>
-                Keni pyetje? Na shkruani te
+                {{ __('Keni pyetje? Na shkruani te') }}
                 <a href="mailto:contact@gjirafa50.com">contact@gjirafa50.com</a>
                 {{ __('ose telefononi') }} <a href="tel:+38338616161">+383 38 616 161</a>
             </div>

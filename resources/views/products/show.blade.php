@@ -70,7 +70,7 @@
                                 {{ number_format($product->regular_price, 2) }} €
                             </span>
                             <span style="background:#fff3ec;color:#c4360c;font-size:0.78rem;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:8px;">
-                                Kurseni {{ number_format($product->regular_price - $product->discounted_price, 2) }} €
+                                {{ __('Kurseni') }} {{ number_format($product->regular_price - $product->discounted_price, 2) }} €
                             </span>
                         </div>
                     @else
@@ -83,10 +83,10 @@
                 {{-- Meta info --}}
                 <div class="mb-4" style="font-size:0.83rem;color:#888;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;padding:12px 0;">
                     <div class="d-flex gap-4 flex-wrap">
-                        <span><i class="bi bi-check-circle-fill text-success me-1"></i> Në gjendje</span>
-                        <span><i class="bi bi-truck me-1"></i> Dërgim falas</span>
-                        <span><i class="bi bi-arrow-return-left me-1"></i> Kthim 14 ditë</span>
-                        <span><i class="bi bi-patch-check me-1"></i> Produkt origjinal</span>
+                        <span><i class="bi bi-check-circle-fill text-success me-1"></i> {{ __('Në gjendje') }}</span>
+                        <span><i class="bi bi-truck me-1"></i> {{ __('Dërgim falas') }}</span>
+                        <span><i class="bi bi-arrow-return-left me-1"></i> {{ __('Kthim 14 ditë') }}</span>
+                        <span><i class="bi bi-patch-check me-1"></i> {{ __('Produkt origjinal') }}</span>
                     </div>
                 </div>
 
@@ -104,7 +104,7 @@
                         @if($colors->count())
                             <div class="mb-3">
                                 <p class="mb-2" style="font-size:0.82rem;font-weight:600;color:var(--gj-text);">
-                                    Ngjyra: <span id="selected-color-label" style="color:var(--gj-orange);font-weight:700;">— Zgjidh</span>
+                                    {{ __('Ngjyra') }}: <span id="selected-color-label" style="color:var(--gj-orange);font-weight:700;">{{ __('Zgjidh') }}</span>
                                 </p>
                                 <div class="d-flex flex-wrap gap-2" id="color-group">
                                     @foreach($colors as $color)
@@ -124,7 +124,7 @@
                         @if($caps->count())
                             <div class="mb-3">
                                 <p class="mb-2" style="font-size:0.82rem;font-weight:600;color:var(--gj-text);">
-                                    Kapaciteti: <span id="selected-cap-label" style="color:var(--gj-orange);font-weight:700;">— Zgjidh</span>
+                                    {{ __('Kapaciteti') }}: <span id="selected-cap-label" style="color:var(--gj-orange);font-weight:700;">{{ __('Zgjidh') }}</span>
                                 </p>
                                 <div class="d-flex flex-wrap gap-2" id="capacity-group">
                                     @foreach($caps as $cap)
@@ -200,7 +200,7 @@
                         <a href="{{ route('products.edit', $product) }}"
                            class="btn btn-sm btn-outline-secondary"
                            style="border-radius:7px;font-size:0.8rem;">
-                            <i class="bi bi-pencil me-1"></i> Edito produktin
+                            <i class="bi bi-pencil me-1"></i> {{ __('Edito produktin') }}
                         </a>
                         <button
                             class="btn btn-sm btn-outline-danger gj-act-delete"
@@ -209,7 +209,7 @@
                             data-action="{{ route('products.destroy', $product) }}"
                             data-name="{{ $product->translated_name }}"
                             style="border-radius:7px;font-size:0.8rem;">
-                            <i class="bi bi-trash me-1"></i> Fshij
+                            <i class="bi bi-trash me-1"></i> {{ __('Fshij') }}
                         </button>
                     </div>
                 @endif
@@ -224,7 +224,7 @@
     <div class="mb-5">
         <div class="gj-section-header mb-3">
             <h2 class="gj-section-title" style="font-size:1.1rem;">
-                <i class="bi bi-grid me-2" style="color:var(--gj-orange);"></i>Produkte të ngjashme
+                <i class="bi bi-grid me-2" style="color:var(--gj-orange);"></i>{{ __('Produkte të ngjashme') }}
             </h2>
         </div>
         <div class="row g-3">
@@ -281,7 +281,7 @@
                     <i class="bi bi-exclamation-triangle-fill text-danger" style="font-size:2.5rem;"></i>
                     <h5 class="fw-bold mt-3 mb-1">{{ __('Konfirmo fshirjen') }}</h5>
                     <p class="text-muted mb-4" style="font-size:0.85rem;">
-                        A jeni i sigurt se doni të fshini<br>
+                        {{ __('A jeni i sigurt se doni të fshini') }}<br>
                         <strong id="deleteProductName"></strong>?
                     </p>
                     <form id="deleteForm" method="POST">
@@ -391,12 +391,12 @@
         form?.addEventListener('submit', function(e) {
             if (colorGroup && !selectedColor) {
                 e.preventDefault();
-                alert('Ju lutem zgjidhni ngjyrën e produktit para se ta shtoni në shportë.');
+                alert({{ Js::from(__('Ju lutem zgjidhni ngjyrën.')) }});
                 return;
             }
             if (capacityGroup && !selectedCapacity) {
                 e.preventDefault();
-                alert('Ju lutem zgjidhni kapacitetin e produktit para se ta shtoni në shportë.');
+                alert({{ Js::from(__('Ju lutem zgjidhni kapacitetin.')) }});
                 return;
             }
         });

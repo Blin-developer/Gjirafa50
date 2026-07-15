@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pagesat — gjirafa50')
+@section('title', __('Pagesat — gjirafa50'))
 
 @section('content')
 
@@ -21,8 +21,7 @@
             <div class="gj-info-card">
                 <h5 class="gj-info-section-title">{{ __('Mënyrat e pagesës të pranuara') }}</h5>
                 <p class="gj-info-text">
-                    Gjirafa50 ofron mundësi të ndryshme pagese për komoditetin tuaj. Të gjitha transaksionet janë të sigurta
-                    dhe të mbrojtura me enkriptim SSL.
+                    {{ __('Gjirafa50 ofron mundësi të ndryshme pagese për komoditetin tuaj. Të gjitha transaksionet janë të sigurta dhe të mbrojtura me enkriptim SSL.') }}
                 </p>
 
                 <div class="row g-3 mt-3">
@@ -51,26 +50,24 @@
 
                 <hr class="gj-info-divider">
 
-                <h5 class="gj-info-section-title">Pyetje të shpeshta për pagesat</h5>
+                <h5 class="gj-info-section-title">{{ __('Pyetje të shpeshta për pagesat') }}</h5>
                 <ul class="gj-info-list">
-                    <li><i class="bi bi-shield-check me-2"></i>A janë të sigurta pagesat online?
-                    </li>
-                    <li><i class="bi bi-arrow-repeat me-2"></i>A mund të paguaj me këste?</li>
-                    <li><i class="bi bi-receipt me-2"></i>Si ta marr faturën time?</li>
+                    <li><i class="bi bi-shield-check me-2"></i>{{ __('A janë të sigurta pagesat online?') }}</li>
+                    <li><i class="bi bi-arrow-repeat me-2"></i>{{ __('A mund të paguaj me këste?') }}</li>
+                    <li><i class="bi bi-receipt me-2"></i>{{ __('Si ta marr faturën time?') }}</li>
                 </ul>
 
                 <div class="gj-info-card mt-3" style="background:rgba(255,255,255,0.02); padding:16px 20px;">
                     <p class="gj-info-text" style="font-size:0.84rem;">
                         <i class="bi bi-shield-lock me-2" style="color:var(--gj-orange);"></i>
-                        <strong>{{ __('Siguria:') }}</strong> Të gjitha pagesat procesohen përmes sistemeve të sigurta bankare. Gjirafa50
-                        nuk ruan të dhënat e kartës suaj.
+                        <strong>{{ __('Siguria:') }}</strong> {{ __('Të gjitha pagesat procesohen përmes sistemeve të sigurta bankare. Gjirafa50 nuk ruan të dhënat e kartës suaj.') }}
                     </p>
                 </div>
             </div>
 
             <div class="gj-info-contact-bar mt-4">
                 <i class="bi bi-envelope me-2"></i>
-                Keni pyetje për pagesat? Na shkruani te
+                {{ __('Keni pyetje për pagesat? Na shkruani te') }}
                 <a href="mailto:contact@gjirafa50.com">contact@gjirafa50.com</a>
                 {{ __('ose telefononi') }} <a href="tel:+38338616161">+383 38 616 161</a>
             </div>

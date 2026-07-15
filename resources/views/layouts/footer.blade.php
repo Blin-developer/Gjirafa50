@@ -109,7 +109,7 @@
                     <li class="gj-footer-address">
                         <a href="https://www.google.com/maps/search/Magjistralja+Prishtinë–Ferizaj+km+6,+Kosovo" target="_blank" rel="noopener noreferrer">
                             <i class="bi bi-geo-alt me-2"></i>
-                            <span>Magjistralja Prishtinë–Ferizaj,<br>km 6-të, Kosovë</span>
+                            <span>{{ __('Magjistralja Prishtinë–Ferizaj, km 6-të, Kosovë') }}</span>
                         </a>
                     </li>
                 </ul>

@@ -16,7 +16,7 @@
                     </div>
                     <span class="d-block gj-logo-text" style="font-size:2rem;">gjirafa<span>50</span></span>
                     <p class="text-muted mt-2 mb-0" style="font-size:0.85rem;">{{ __('Verifikimi me Dy Faktorë (2FA)') }}</p>
-                    <p class="text-muted" style="font-size:0.82rem;">Kodi 6-shifror u dërgua në e-mailin tuaj. Ai skadon pas 15 minutave.</p>
+                    <p class="text-muted" style="font-size:0.82rem;">{{ __('Kodi 6-shifror u dërgua në e-mailin tuaj. Ai skadon pas 15 minutave.') }}</p>
                 </div>
 
                 @if(session('info'))
@@ -31,7 +31,7 @@
 
                     {{-- Code input --}}
                     <div class="mb-4">
-                        <label for="code" class="form-label fw-semibold" style="font-size:0.85rem;">Kodi i Sigurisë <span class="text-danger">*</span></label>
+                        <label for="code" class="form-label fw-semibold" style="font-size:0.85rem;">{{ __('Kodi i Sigurisë') }} <span class="text-danger">*</span></label>
                         <input
                             type="text"
                             name="code"
@@ -53,7 +53,7 @@
                     </div>
 
                     <button type="submit" class="gj-btn-primary w-100 mb-3" style="height:46px; border-radius:8px; font-size:0.92rem;">
-                        <i class="bi bi-shield-check me-2"></i>Verifiko Kodin
+                        <i class="bi bi-shield-check me-2"></i>{{ __('Verifiko Kodin') }}
                     </button>
 
                     <div class="text-center">

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Shto Produkt - gjirafa50 Product Management')
+@section('title', __('Shto Produkt') . ' - gjirafa50')
 
 @section('content')
 
@@ -25,7 +25,7 @@
 
                     {{-- Name (AL) --}}
                     <div class="mb-3">
-                        <label for="name" class="form-label fw-semibold" style="font-size:0.85rem;">Emri i Produktit (AL) <span class="text-danger">*</span></label>
+                        <label for="name" class="form-label fw-semibold" style="font-size:0.85rem;">{{ __('Emri i Produktit (AL)') }} <span class="text-danger">*</span></label>
                         <input
                             type="text"
                             name="name"
@@ -57,7 +57,7 @@
                     <div class="row g-3 mb-3">
                         {{-- Regular Price --}}
                         <div class="col-md-6">
-                            <label for="regular_price" class="form-label fw-semibold" style="font-size:0.85rem;">Çmimi Rregullt (€) <span class="text-danger">*</span></label>
+                            <label for="regular_price" class="form-label fw-semibold" style="font-size:0.85rem;">{{ __('Çmimi Rregullt (€)') }} <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text" style="font-size:0.85rem;">€</span>
                                 <input
@@ -78,7 +78,7 @@
 
                         {{-- Discount --}}
                         <div class="col-md-6">
-                            <label for="discount_percentage" class="form-label fw-semibold" style="font-size:0.85rem;">Zbritja (%) <span class="text-danger">*</span></label>
+                            <label for="discount_percentage" class="form-label fw-semibold" style="font-size:0.85rem;">{{ __('Zbritja (%)') }} <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <input
                                     type="number"
@@ -118,7 +118,7 @@
 
                         {{-- Image --}}
                         <div class="col-md-6">
-                            <label for="image" class="form-label fw-semibold" style="font-size:0.85rem;">Foto e Produktit <span class="text-danger">*</span></label>
+                            <label for="image" class="form-label fw-semibold" style="font-size:0.85rem;">{{ __('Foto e Produktit') }} <span class="text-danger">*</span></label>
                             <input
                                 type="file"
                                 name="image"
@@ -144,10 +144,10 @@
 
                     <div class="d-flex gap-2">
                         <button type="submit" class="gj-btn-primary">
-                            <i class="bi bi-check-lg me-1"></i>Ruaj Produktin
+                            <i class="bi bi-check-lg me-1"></i>{{ __('Ruaj Produktin') }}
                         </button>
                         <a href="{{ route('products.index') }}" class="btn btn-light border px-4" style="font-size:0.88rem;font-weight:600;border-radius:7px;">
-                            Anulo
+                            {{ __('Anulo') }}
                         </a>
                     </div>
                 </form>
@@ -176,8 +176,8 @@
                         <span class="gj-price-only" id="previewRegular">0.00 €</span>
                     </div>
                     <div class="gj-card-actions">
-                        <span class="gj-act-edit disabled" style="opacity:0.4;"><i class="bi bi-pencil"></i> Edito</span>
-                        <span class="gj-act-delete disabled" style="opacity:0.4;cursor:default;"><i class="bi bi-trash"></i> Fshij</span>
+                        <span class="gj-act-edit disabled" style="opacity:0.4;"><i class="bi bi-pencil"></i> {{ __('Edito') }}</span>
+                        <span class="gj-act-delete disabled" style="opacity:0.4;cursor:default;"><i class="bi bi-trash"></i> {{ __('Fshij') }}</span>
                     </div>
                 </div>
             </div>
@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function update() {
         // Name
         const name = nameEl.value.trim();
-        document.getElementById('previewTitle').textContent = name || 'Emri i Produktit';
+        document.getElementById('previewTitle').textContent = name || {{ Js::from(__('Emri i Produktit')) }};
 
         // Badge
         const badge = badgeEl.value;

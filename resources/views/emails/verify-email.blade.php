@@ -25,10 +25,10 @@
                                 <span style="font-size:28px;color:#FF6200;">✉</span>
                             </div>
                             <h2 style="margin:0 0 8px;color:#1a1a1a;font-size:22px;font-weight:700;">
-                                Verifikoni E-mail Adresën
+                                {{ __('Verifikoni E-mail Adresën') }}
                             </h2>
                             <p style="margin:0;color:#666;font-size:14px;">
-                                Përshëndetje, {{ $user->name }}! Klikoni butonin më poshtë për të verifikuar e-mail adresën tuaj.
+                                {{ __('Përshëndetje, :name! Klikoni butonin më poshtë për të verifikuar e-mail adresën tuaj.', ['name' => $user->name]) }}
                             </p>
                         </td>
                     </tr>
@@ -38,10 +38,10 @@
                         <td style="padding:25px 40px;text-align:center;">
                             <a href="{{ $verificationUrl }}"
                                style="display:inline-block;background:#FF6200;color:#ffffff;padding:14px 35px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;">
-                                ✓ Verifiko E-mail Adresën
+                                ✓ {{ __('Verifiko E-mail Adresën') }}
                             </a>
                             <p style="margin:15px 0 0;font-size:12px;color:#999;">
-                                Ky link skadon pas 60 minutave.
+                                {{ __('Ky link skadon pas 60 minutave.') }}
                             </p>
                         </td>
                     </tr>
@@ -50,7 +50,7 @@
                     <tr>
                         <td style="background:#1a1a1a;padding:20px 40px;text-align:center;">
                             <p style="margin:0;color:rgba(255,255,255,0.5);font-size:11px;">
-                                Gjirafa50 L.L.C. | Rr. Agim Ramadani, Nr. 50, Prishtinë
+                                {{ __('Gjirafa50 L.L.C. | Rr. Agim Ramadani, Nr. 50, Prishtinë') }}
                             </p>
                         </td>
                     </tr>

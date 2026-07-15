@@ -17,7 +17,7 @@
                                 gjirafa<span style="color:#fff3ec;">50</span>
                             </h1>
                             <p style="margin:8px 0 0;color:rgba(255,255,255,0.85);font-size:13px;">
-                                Dyqani online më i madh në Kosovë
+                                {{ __('Dyqani online më i madh në Kosovë') }}
                             </p>
                         </td>
                     </tr>
@@ -29,10 +29,10 @@
                                 <span style="font-size:28px;color:#155724;line-height:60px;vertical-align:middle;">✓</span>
                             </div>
                             <h2 style="margin:0 0 8px;color:#1a1a1a;font-size:22px;font-weight:700;">
-                                Porosia u konfirmua!
+                                {{ __('Porosia u konfirmua!') }}
                             </h2>
                             <p style="margin:0;color:#666;font-size:14px;">
-                                Faleminderit për blerjen, {{ $order->first_name }}!
+                                {{ __('Faleminderit për blerjen, :name!', ['name' => $order->first_name]) }}
                             </p>
                         </td>
                     </tr>
@@ -51,17 +51,17 @@
                                 </tr>
                                 <tr>
                                     <td style="padding:6px 15px;font-size:13px;color:#888;">{{ __('Mënyra e Pagesës:') }}</td>
-                                    <td style="padding:6px 15px;font-size:13px;color:#1a1a1a;text-align:right;">{{ $order->payment_method === 'card' ? 'Kartelë bankare' : 'Para në dorë' }}</td>
+                                    <td style="padding:6px 15px;font-size:13px;color:#1a1a1a;text-align:right;">{{ $order->payment_method === 'card' ? __('Kartelë bankare') : __('Para në dorë') }}</td>
                                 </tr>
                                 <tr>
                                     <td style="padding:6px 15px;font-size:13px;color:#888;">{{ __('Statusi i Pagesës:') }}</td>
                                     <td style="padding:6px 15px;font-size:13px;text-align:right;">
                                         <span style="background:#d4edda;color:#155724;padding:3px 12px;border-radius:12px;font-size:11px;font-weight:700;">
                                             @switch($order->payment_status)
-                                                @case('paid') E PAGUAR @break
-                                                @case('pending') NË PRITJE @break
-                                                @case('failed') DËSHTUAR @break
-                                                @case('refunded') RIMBURSUAR @break
+                                                @case('paid') {{ __('E paguar') }} @break
+                                                @case('pending') {{ __('Në pritje') }} @break
+                                                @case('failed') {{ __('Dështuar') }} @break
+                                                @case('refunded') {{ __('Rimbursuar') }} @break
                                             @endswitch
                                         </span>
                                     </td>
@@ -126,7 +126,7 @@
                     <tr>
                         <td style="padding:10px 40px;">
                             <div style="background:#fff3ec;border-radius:8px;padding:15px 20px;">
-                                <p style="margin:0 0 5px;font-size:11px;color:#999;text-transform:uppercase;letter-spacing:0.5px;">📦 Adresa e Dërgesës</p>
+                                <p style="margin:0 0 5px;font-size:11px;color:#999;text-transform:uppercase;letter-spacing:0.5px;">📦 {{ __('Adresa e Dërgesës') }}</p>
                                 <p style="margin:0;font-size:13px;color:#333;">
                                     {{ $order->first_name }} {{ $order->last_name }}<br>
                                     {{ $order->address }}<br>
@@ -141,10 +141,10 @@
                         <td style="padding:25px 40px;text-align:center;">
                             <a href="{{ $downloadUrl }}"
                                style="display:inline-block;background:#FF6200;color:#ffffff;padding:14px 35px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:0.3px;">
-                                📄 Shkarko Faturën PDF
+                                📄 {{ __('Shkarko Faturën PDF') }}
                             </a>
                             <p style="margin:10px 0 0;font-size:12px;color:#999;">
-                                Fatura është gjithashtu e bashkangjitur si PDF në këtë email.
+                                {{ __('Fatura është gjithashtu e bashkangjitur si PDF në këtë email.') }}
                             </p>
                         </td>
                     </tr>
@@ -153,10 +153,10 @@
                     <tr>
                         <td style="background:#1a1a1a;padding:25px 40px;text-align:center;">
                             <p style="margin:0 0 5px;color:rgba(255,255,255,0.7);font-size:12px;">
-                                Faleminderit që bëni blerje me ne! 🧡
+                                {{ __('Faleminderit që bëni blerje me ne! 🧡') }}
                             </p>
                             <p style="margin:0;color:rgba(255,255,255,0.4);font-size:11px;">
-                                Gjirafa50 L.L.C. | Rr. Agim Ramadani, Nr. 50, Prishtinë<br>
+                                {{ __('Gjirafa50 L.L.C. | Rr. Agim Ramadani, Nr. 50, Prishtinë') }}<br>
                                 info@gjirafa50.com | +383 44 123 456
                             </p>
                         </td>

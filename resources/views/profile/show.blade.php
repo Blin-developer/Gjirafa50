@@ -16,7 +16,7 @@
                 <div>
                     <h1 class="gj-section-title mb-1">{{ __('Llogaria ime') }}</h1>
                     <p class="text-muted mb-0" style="font-size:0.85rem;">
-                        Mirë se keni ardhur, <strong>{{ Auth::user()->name }}</strong>
+                        {{ __('Mirë se keni ardhur,') }} <strong>{{ Auth::user()->name }}</strong>
                     </p>
                 </div>
             </div>

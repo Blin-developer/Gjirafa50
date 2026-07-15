@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Rikupëro Fjalëkalimin - gjirafa50')
+@section('title', __('Rikupëro Fjalëkalimin') . ' - gjirafa50')
 
 @section('content')
 <div class="row justify-content-center my-5">

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Katalogu i Produkteve - gjirafa50 Product Management')
+@section('title', __('Katalogu i Produkteve') . ' - gjirafa50')
 
 @section('content')
 
@@ -8,9 +8,9 @@
 <div class="gj-section-header mb-3">
     <div class="d-flex align-items-center flex-wrap gap-2">
         <h1 class="gj-section-title">
-            Të rekomanduara
+            {{ __('Të rekomanduara') }}
         </h1>
-        <span class="gj-count-badge">{{ $products->total() }} produkte</span>
+        <span class="gj-count-badge">{{ $products->total() }} {{ __('produkte') }}</span>
     </div>
 </div>
 
@@ -40,7 +40,7 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-danger px-4 py-2" style="border-radius:8px;font-weight:600;">
-                        <i class="bi bi-trash me-1"></i>Po, fshije
+                        <i class="bi bi-trash me-1"></i>{{ __('Po, fshije') }}
                     </button>
                 </form>
             </div>
@@ -105,7 +105,7 @@
                     productGridContainer.style.pointerEvents = 'auto';
                 }
                 if (countBadge) {
-                    countBadge.textContent = `${data.count} produkte`;
+                    countBadge.textContent = `${data.count} ` + {{ Js::from(__('produkte')) }};
                 }
                 const newUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
                 window.history.replaceState({ path: newUrl }, '', newUrl);

@@ -20,8 +20,8 @@
             @csrf
             <button type="submit" class="btn btn-sm btn-light border text-muted"
                     style="font-size:0.82rem;border-radius:7px;"
-                    onclick="return confirm('A dëshiron ta zbrazësh listën e preferencave?')">
-                <i class="bi bi-trash me-1"></i> Zbraz listën
+                    onclick="return confirm('{{ __('Zbraz listën e preferencave?') }}')">
+                <i class="bi bi-trash me-1"></i> {{ __('Zbraz listën') }}
             </button>
         </form>
     @endif
@@ -32,9 +32,9 @@
     <div class="gj-empty">
         <i class="bi bi-heart" style="color:#ddd;"></i>
         <h4>{{ __('Lista e preferencave është bosh') }}</h4>
-        <p>Nuk ke shtuar asnjë produkt ende. Shfleto katalogun dhe shtyp zemrën për të ruajtur produktet e preferuara.</p>
+        <p>{{ __('Nuk ke shtuar asnjë produkt ende.') }} {{ __('Shfleto katalogun dhe shtyp zemrën.') }}</p>
         <a href="{{ route('products.index') }}" class="gj-btn-add" style="padding:10px 24px;">
-            <i class="bi bi-grid me-1"></i> Shfleto katalogun
+            <i class="bi bi-grid me-1"></i> {{ __('Shfleto katalogun') }}
         </a>
     </div>
 @else
@@ -106,7 +106,7 @@
     <div class="text-center mt-5">
         <a href="{{ route('products.index') }}"
            style="color:var(--gj-orange);font-size:0.88rem;font-weight:600;text-decoration:none;">
-            <i class="bi bi-arrow-left me-1"></i> Vazhdoni shfletimin
+            <i class="bi bi-arrow-left me-1"></i> {{ __('Vazhdoni shfletimin') }}
         </a>
     </div>
 @endif

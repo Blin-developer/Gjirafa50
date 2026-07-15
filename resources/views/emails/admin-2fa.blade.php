@@ -21,7 +21,7 @@
                             </div>
                             <h2 style="margin:0 0 8px;color:#1a1a1a;font-size:22px;font-weight:700;">{{ __('Kodi i Sigurisë 2FA') }}</h2>
                             <p style="margin:0;color:#666;font-size:14px;">
-                                Përshëndetje, {{ $user->name }}! Përdorni kodin e mëposhtëm për të verifikuar identitetin tuaj si administrator.
+                                {{ __('Përshëndetje, :name! Përdorni kodin e mëposhtëm për të verifikuar identitetin tuaj si administrator.', ['name' => $user->name]) }}
                             </p>
                         </td>
                     </tr>
@@ -31,14 +31,14 @@
                                 <span style="font-size:36px;font-weight:900;letter-spacing:10px;color:#1a1a1a;">{{ $code }}</span>
                             </div>
                             <p style="margin:15px 0 0;font-size:12px;color:#999;">
-                                Ky kod skadon pas 15 minutave. Mos e ndani me askënd.
+                                {{ __('Ky kod skadon pas 15 minutave. Mos e ndani me askënd.') }}
                             </p>
                         </td>
                     </tr>
                     <tr>
                         <td style="background:#1a1a1a;padding:20px 40px;text-align:center;">
                             <p style="margin:0;color:rgba(255,255,255,0.5);font-size:11px;">
-                                Gjirafa50 L.L.C. | Rr. Agim Ramadani, Nr. 50, Prishtinë
+                                {{ __('Gjirafa50 L.L.C. | Rr. Agim Ramadani, Nr. 50, Prishtinë') }}
                             </p>
                         </td>
                     </tr>

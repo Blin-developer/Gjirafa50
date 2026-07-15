@@ -21,7 +21,7 @@
                             </div>
                             <h2 style="margin:0 0 8px;color:#1a1a1a;font-size:22px;font-weight:700;">{{ __('Rikupërimi i Fjalëkalimit') }}</h2>
                             <p style="margin:0;color:#666;font-size:14px;">
-                                Keni kërkuar rikuperimin e fjalëkalimit. Klikoni butonin më poshtë për të vendosur fjalëkalimin e ri.
+                                {{ __('Keni kërkuar rikuperimin e fjalëkalimit. Klikoni butonin më poshtë për të vendosur fjalëkalimin e ri.') }}
                             </p>
                         </td>
                     </tr>
@@ -29,17 +29,17 @@
                         <td style="padding:25px 40px;text-align:center;">
                             <a href="{{ $resetUrl }}"
                                style="display:inline-block;background:#FF6200;color:#ffffff;padding:14px 35px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;">
-                                🔐 Ndrysho Fjalëkalimin
+                                🔐 {{ __('Ndrysho Fjalëkalimin') }}
                             </a>
                             <p style="margin:15px 0 0;font-size:12px;color:#999;">
-                                Ky link skadon pas 60 minutave. Nëse nuk e keni kërkuar, injorojeni këtë email.
+                                {{ __('Ky link skadon pas 60 minutave. Nëse nuk e keni kërkuar, injorojeni këtë email.') }}
                             </p>
                         </td>
                     </tr>
                     <tr>
                         <td style="background:#1a1a1a;padding:20px 40px;text-align:center;">
                             <p style="margin:0;color:rgba(255,255,255,0.5);font-size:11px;">
-                                Gjirafa50 L.L.C. | Rr. Agim Ramadani, Nr. 50, Prishtinë
+                                {{ __('Gjirafa50 L.L.C. | Rr. Agim Ramadani, Nr. 50, Prishtinë') }}
                             </p>
                         </td>
                     </tr>
